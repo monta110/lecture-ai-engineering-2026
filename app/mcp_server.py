@@ -26,9 +26,10 @@ server = MCPServer(
 
 # 第3回と同じ関数を、そのまま MCP のツールとして公開する。docstring と型ヒントが説明文になる
 server.tool()(tools.search_glossary)
+server.tool()(tools.make_quiz)   
 
 # TODO(宿題・基礎): get_lecture_summary も公開しよう
-
+server.tool()(tools.get_lecture_summary)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="用語集 MCP サーバー")

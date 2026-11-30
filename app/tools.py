@@ -89,7 +89,15 @@ def make_quiz(lecture: int) -> str:
     """
     terms = [item for item in load_glossary() if item["lecture"] == lecture]
     if not terms:
-        return json.dumps({"error": f"第{lecture}回の用語は用語集にありません"}, ensure_ascii=False)
+        available = sorted({item["lecture"] for item in load_glossary()})
+        return json.dumps(
+            {
+                "error": f"第{lecture}回の用語は用語集にありません。",
+                "available_lectures": available,
+                "hint": "available_lectures のどれかの回を選んで、もう一度呼んでください。",
+            },
+            ensure_ascii=False,
+        )
     item = random.choice(terms)
     return json.dumps(
         {"question": f"「{item['term']}」の意味は？", "answer": item["definition"]},
