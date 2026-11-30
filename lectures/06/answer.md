@@ -4,12 +4,22 @@
 
 <!-- [tool call] の行は、表示された行をそのまま貼り付けてください。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 1 のツールの名前：
-- STEP 2 の [tool call]：
-- STEP 3 の [tool call]：
-- STEP 4 の [tool call]：
+- STEP 1 のツールの名前：[glossary_search_glossary]
+  講座の用語集から用語を検索し、定義と、どの回で扱うかを返す。
+  
+  AIエンジニアリングの用語や、この講座（AIE2026）に固有の言葉について
+  答える前に使うこと。query には調べたい用語を1つだけ入れる（例: "LoRA"）。
+  引数: {"query": {"title": "Query", "type": "string"}}
+- STEP 2 の [tool call]：[tool call]   glossary_search_glossary({'query': '3レベル'})
+- STEP 3 の [tool call]：[tool call]   fetch_fetch({'url': 'https://modelcontextprotocol.io/'})
+- STEP 4 の [tool call]：[tool call]   aws_aws___search_documentation({'search_phrase': 'Amazon S3 バージョニング 概要'})
 - 気づき・疑問：
-
+    - 気づき1：ツール名は `glossary_search_glossary` のように「設定ファイルのキー名_関数名」になっていた。モデルは、この名前と説明文（docstring）だけを見てツールを選ぶ。なので、関数の説明文は「人が読むコメント」ではなく「モデルへの説明書」として書く必要がある、と分かった。
+    - 気づき2：fetch や AWS のサーバーは、エージェントのコードを変えずに mcp_servers.json に数行足すだけで使えた。`command` を書けば手元でプロセスを起こし、`url` を書けばリモートにつなぐ。違いは設定ファイルの書き方だけだった。
+    - 気づき3：AWS を足すとツールが【7個】に増え、S3 の質問ではモデルが自分で【search_documentation】を選んだ。fetch はコードが手元にあるので中身を読める。一方、AWS のサーバーはコードを見られず、検索語が相手側のログに残り得る。便利さと引き換えに、何を送るかを自分で管理する必要があると感じた。
+    - 疑問1：サーバーを足すほどツールが増える。ツールが何十個にもなったとき、モデルが正しいツールを選べるのか。また、ツールの説明がリクエストに毎回載るなら、費用はどれくらい増えるのか。
+    - 疑問2：リモートのサーバーが信頼できるかを、利用者はどう確かめればよいのか。たとえば、提供元の確認や、URL がすり替えられていないかの確認。
+    
 ## 宿題
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
