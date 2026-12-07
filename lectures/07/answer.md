@@ -74,7 +74,7 @@
 ## 宿題
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
-- どこまで進んだか：基礎
+- どこまで進んだか：実装
 - やったこと：simplechat を Terraform で AWS にデプロイし、ログイン・質問・未ログイン時の 401・Lambda のログを確かめた
 - 基礎の記録：
   - 動作：2026-12-07 07:21 UTC、モデル us.amazon.nova-lite-v1:0、入力 7・出力 71 トークン、Lambda の実行 3021.57 ms（初回起動 361.49 ms）、メモリ使用 90/128 MB
@@ -133,6 +133,6 @@
 <!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
-- 片付けの状況：済 / 後で行う（予定の時期：　　）
-- `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+- 片付けの状況：済
+- `terraform destroy` の最後の行：Destroy complete! Resources: 36 destroyed.
+- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：バケット simplechat-tfstate-<ACCOUNT_ID>-us-east-1 を削除しました。
